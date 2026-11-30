@@ -21,3 +21,9 @@ option coreutils auto
 # Various permissions for the coding agent to access resources on the system.
 permissions allow view ls grep edit git
 permissions deny bash
+
+# Add and configure various LSP servers to be used with Crush.
+lsp add terraform \
+    --command "terraform-ls" \
+    --args "serve" \
+    --filetypes ".tf"
