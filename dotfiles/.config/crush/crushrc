@@ -10,7 +10,7 @@ provider add openrouter --type completions
 
 # Enable a free coding and thinking model from OpenRouter with high reasoning effort.
 model large openrouter/liquid/lfm-3-1.7b:free \
-    --max-tokens 2000000 \
+    --max-tokens 10000000 \
     --reasoning-effort "high"
 
 # Various configuration options for the TUI.
