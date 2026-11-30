@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# Add and configure the GitHub MCP server to directly access the resources from GitHub.
+mcp add github --type http \
+    --url "https://api.githubcopilot.com/mcp" \
+    --header Authorization "Bearer $(gh auth token)"
+
+# Register OpenRouter completions provider
+provider add openrouter --type completions
+
+# Enable a free coding and thinking model from OpenRouter with high reasoning effort.
+model large openrouter/liquid/lfm-3-1.7b:free \
+    --max-tokens 2000000 \
+    --reasoning-effort "high"
+
+# Various configuration options for the TUI.
+option ui compact true
+option ui exit-banner compact
+option coreutils auto
+
+# Various permissions for the coding agent to access resources on the system.
+permissions allow view ls grep edit git
+permissions deny bash
