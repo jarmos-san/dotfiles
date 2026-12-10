@@ -27,6 +27,10 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_node_provider = 0
 
+-- Disable netrw.
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- Install the necessary plugins through "lazy.nvim"
 require("lazy").setup("plugins", {
   defaults = { lazy = true }, -- Make all plugins to be lazy-loaded.

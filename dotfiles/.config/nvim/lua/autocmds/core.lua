@@ -113,3 +113,40 @@ vim.api.nvim_create_autocmd("BufWritePost", {
     vim.notify(msg, vim.log.levels.INFO, { title = "Neovim" })
   end,
 })
+
+-- Remove unnecessary contents from the directory list rendered by the dir.lua plugin.
+vim.api.nvim_create_autocmd("User", {
+  desc = "remove unnecessary contents from the directory listing",
+  group = vim.api.nvim_create_augroup("RemoveDirContents", { clear = true }),
+  pattern = "DirReadPost",
+  callback = function(args)
+    -- Define directory entries that should be excluded from the listing.
+    -- Directory names include a trailing slash, as provided by dir.lua.
+    local hidden = {
+      [".crush/"] = true,
+      [".git/"] = true,
+      ["node_modules/"] = true,
+      ["vendor/"] = true,
+      [".mypy_cache/"] = true,
+      [".venv/"] = true,
+      [".ruff_cache/"] = true,
+    }
+
+    -- Retrieve all entries from the directory buffer.
+    local lines = vim.api.nvim_buf_get_lines(args.buf, 0, -1, false)
+    local filtered = {}
+
+    -- Build a new listing without the excluded entries.
+    for _, line in ipairs(lines) do
+      if not hidden[line] then
+        filtered[#filtered + 1] = line
+      end
+    end
+
+    -- Replace the buffer contents with the filtered listing.
+    vim.api.nvim_buf_set_lines(args.buf, 0, -1, false, filtered)
+
+    -- Delete the directory buffer when it is hidden.
+    vim.bo[args.buf].bufhidden = "delete"
+  end,
+})
