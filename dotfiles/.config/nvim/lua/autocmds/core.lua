@@ -7,11 +7,12 @@
 
 -- Autocommand to keep the highlight of the yanked text for a few seconds for
 -- better visual feedback
-vim.api.nvim_create_autocmd("TextYankPost", {
+vim.api.nvim_create_autocmd({ "TextPutPost", "TextYankPost" }, {
   desc = "Highlight the yanked text for a specified time.",
   group = vim.api.nvim_create_augroup("yank_highlight", { clear = true }),
   callback = function()
-    vim.highlight.on_yank({ timeout = 250 }) -- Keep the highlight for 250ms after yanking.
+    -- Keep the highlight for 250ms after yanking.
+    vim.hl.hl_op({ on_macro = true, timeout = 250 })
   end,
 })
 
