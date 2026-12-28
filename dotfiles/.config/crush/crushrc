@@ -9,7 +9,7 @@ mcp add github --type http \
 provider add openrouter --type completions
 
 # Enable a free coding and thinking model from OpenRouter with high reasoning effort.
-model large openrouter/liquid/lfm-3-1.7b:free \
+model large openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free \
     --max-tokens 10000000 \
     --reasoning-effort "high"
 
